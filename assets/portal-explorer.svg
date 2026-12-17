@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+  <defs>
+    <radialGradient id="shell" cx=".32" cy=".18" r=".84">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#f9fcff"/><stop offset=".72" stop-color="#d4e6ff"/><stop offset=".91" stop-color="#a0bfff"/><stop offset="1" stop-color="#7899ec"/>
+    </radialGradient>
+    <linearGradient id="suit" x1=".2" x2=".82" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#f2f9ff"/><stop offset=".82" stop-color="#abc9ff"/><stop offset="1" stop-color="#6c93e8"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".3" x2=".6" y2="1">
+      <stop stop-color="#738cd5"/><stop offset=".5" stop-color="#9ebfff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="cobalt" x1=".25" x2=".55" y2="1">
+      <stop stop-color="#74c4ff"/><stop offset=".32" stop-color="#4185ff"/><stop offset=".7" stop-color="#2854df"/><stop offset="1" stop-color="#172f9c"/>
+    </linearGradient>
+    <linearGradient id="boot" x1=".25" x2=".65" y2="1">
+      <stop stop-color="#4f7bdf"/><stop offset="1" stop-color="#253879"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".66" y2="1">
+      <stop stop-color="#fff68e"/><stop offset=".54" stop-color="#ffbc36"/><stop offset="1" stop-color="#ff782c"/>
+    </linearGradient>
+    <radialGradient id="visor" cx=".45" cy=".41" r=".62">
+      <stop stop-color="#0f2a67"/><stop offset=".62" stop-color="#091847"/><stop offset=".85" stop-color="#162e72"/><stop offset="1" stop-color="#305be7"/>
+    </radialGradient>
+    <linearGradient id="glass" x1=".4" x2=".45" y2="1">
+      <stop stop-color="#87d9ff" stop-opacity=".8"/><stop offset="1" stop-color="#4986ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#affcff"/><stop offset="1" stop-color="#58deff"/>
+    </linearGradient>
+    <filter id="glow" x="-.6" y="-.6" width="2.2" height="2.2"><feGaussianBlur stdDeviation="4"/></filter>
+    <path id="eyes" d="M129 95v13m53-15v13m-35 6q9 10 18-1"/>
+  </defs>
+  <g transform="rotate(15 150 150)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Life support pack and radio -->
+    <rect x="117" y="122" width="103" height="94" rx="23" fill="url(#cobalt)" stroke="#89bfff" stroke-width="3"/>
+    <rect x="199" y="137" width="21" height="63" rx="10" fill="url(#suit)"/>
+    <path d="M213 154v19" stroke="#688ad8" stroke-width="4"/>
+    <path d="M210 62l5-31" stroke="#2757b6" stroke-width="6"/>
+    <path d="M209 62l5-31" stroke="#e8f8ff" stroke-width="3"/>
+    <circle cx="215" cy="28" r="9" fill="url(#orange)"/>
+    <circle cx="212" cy="25" r="3" fill="#fff4b0"/>
+    <!-- Boots, one knee up -->
+    <path d="M123 199c-19-2-35-8-47 5-6 6-13 26-9 35 5 12 24 14 32 1l6-10 37 6 8-28Z" fill="url(#shell)"/>
+    <path d="M75 209q10-11 30-3" stroke="white" stroke-width="4"/>
+    <path d="M68 222q16-5 34 11l-3 8-34-12Z" fill="url(#cobalt)"/>
+    <g transform="rotate(-35 79 240)">
+      <rect x="49" y="226" width="52" height="38" rx="17" fill="url(#suit)"/>
+      <rect x="47" y="232" width="45" height="32" rx="15" fill="url(#boot)" stroke="#749df1" stroke-width="2"/>
+      <path d="M57 244v8m8-11v13m9-12v11m8-8v6" stroke="#6b98ee" stroke-width="3"/>
+    </g>
+    <path d="M145 209c-7 7-4 39 15 49 18 10 38-5 34-21l-9-32Z" fill="url(#suit)"/>
+    <path d="M149 239q22 4 42-11l3 9q-16 13-42 10Z" fill="url(#cobalt)"/>
+    <g transform="rotate(-14 178 256)">
+      <rect x="151" y="239" width="53" height="40" rx="18" fill="url(#shell)"/>
+      <rect x="157" y="247" width="48" height="32" rx="16" fill="url(#boot)" stroke="#8caeff" stroke-width="2"/>
+      <path d="M168 259v8m8-11v13m9-13v13m8-10v8" stroke="#6992ec" stroke-width="3"/>
+    </g>
+    <!-- Far arm -->
+    <path d="M193 168q23 30 47 17" stroke="#779ffa" stroke-width="36"/>
+    <path d="M193 165q23 30 47 17" stroke="url(#suit)" stroke-width="35"/>
+    <path d="M227 171q9 4 10 26" stroke="url(#cobalt)" stroke-width="10"/>
+    <path d="M241 168c-7 5-1 28 11 25 17-3 23-23 10-28-5-2-7 1-13 2 0-7-5-11-10-7-2 2-1 6 2 8Z" fill="url(#shell)"/>
+    <!-- Raised arm and waving glove -->
+    <path d="M125 168q-32 17-55-16" stroke="#7396eb" stroke-width="39"/>
+    <path d="M124 164q-32 17-55-16" stroke="url(#suit)" stroke-width="39"/>
+    <g transform="rotate(-36 67 146)">
+      <rect x="47" y="139" width="41" height="14" rx="6" fill="url(#cobalt)"/>
+      <path d="M51 139c-9-10-9-20-9-30 0-8 9-9 11-1l1 6-1-13c-1-10 10-11 11-1l1 12 1-13c1-9 11-8 11 1l-1 18 6-7c7-6 13 1 9 8l-11 18c-4 6-24 6-29 2Z" fill="url(#shell)"/>
+      <path d="M71 125q1-4 5-7" stroke="#95b2ee" stroke-width="2.5"/>
+      <path d="M56 145h13" stroke="#8ee2ff" stroke-width="3"/>
+    </g>
+    <!-- Suit and the four-pane Portal emblem -->
+    <path d="M121 139c-18 15-23 55-15 72 10 19 57 24 78 9 18-13 22-58 5-76Z" fill="url(#shell)"/>
+    <path d="M108 201q33 17 84 4l-2 10q-38 16-82-4Z" fill="url(#cobalt)"/>
+    <rect x="139" y="208" width="22" height="12" rx="4" fill="#ebf7ff"/>
+    <path d="M120 147q19 27 67 8" stroke="url(#boot)" stroke-width="13"/>
+    <g transform="translate(128 162) rotate(3)">
+      <rect width="44" height="39" rx="10" fill="#87a4e0"/>
+      <rect width="43" height="36" rx="9" fill="url(#suit)"/>
+      <rect x="4" y="4" width="35" height="28" rx="6" fill="url(#cobalt)"/>
+      <g fill="white">
+        <rect x="12" y="9" width="8" height="8" rx="2"/><rect x="23" y="9" width="8" height="8" rx="2"/>
+        <rect x="12" y="20" width="8" height="8" rx="2"/><rect x="23" y="20" width="8" height="8" rx="2" opacity=".58"/>
+      </g>
+    </g>
+    <circle cx="181" cy="183" r="5" fill="url(#orange)"/>
+    <circle cx="180" cy="195" r="3" fill="#528cff"/>
+    <!-- Helmet -->
+    <rect x="76" y="75" width="31" height="49" rx="15" fill="url(#cobalt)"/>
+    <path d="M84 94c0-45 31-74 79-74 44 0 77 30 77 74 0 45-36 65-79 65-44 0-77-24-77-65Z" fill="url(#shell)"/>
+    <path d="M100 62c10-21 28-32 52-34" stroke="#fff" stroke-width="6"/>
+    <path d="M205 45q13 10 18 27" stroke="#abc8f6" stroke-width="2"/>
+    <rect x="221" y="74" width="29" height="50" rx="14" fill="url(#suit)" stroke="#84afff" stroke-width="2"/>
+    <rect x="228" y="79" width="23" height="40" rx="11" fill="url(#cobalt)"/>
+    <rect x="236" y="87" width="10" height="23" rx="5" fill="url(#orange)"/>
+    <path d="M93 99c0-30 22-46 61-46 42 0 65 16 65 47 0 28-26 45-64 45-37 0-62-16-62-46Z" fill="url(#visor)" stroke="url(#rim)" stroke-width="5"/>
+    <path d="M101 93c7-39 87-46 105-7-29-15-67-11-105 7Z" fill="url(#glass)"/>
+    <path d="M108 81q9-11 22-14" stroke="#d7f4ff" stroke-opacity=".9" stroke-width="5"/>
+    <path d="M138 65l4-.5" stroke="#e1f5ff" stroke-width="4"/>
+    <path d="M189 134q15-8 20-18" stroke="#5b9cff" stroke-width="3"/>
+    <use href="#eyes" stroke="#34dfff" stroke-width="10" filter="url(#glow)"/>
+    <use href="#eyes" stroke="url(#light)" stroke-width="8"/>
+  </g>
+</svg>

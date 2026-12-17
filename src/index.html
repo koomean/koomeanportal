@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#14181d" id="theme-color-meta">
+  <meta name="theme-color" content="#131f34" id="theme-color-meta">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Koo Mean Portal</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/portal-mark.svg" type="image/svg+xml">
   <meta name="description" content="ศูนย์รวมแอปพลิเคชันและเครื่องมือ Koo Mean เข้าถึงบริการและจัดการบัญชีของคุณได้ในที่เดียว" data-i18n-content="pageDescription">
   <link rel="canonical" href="https://koomean.com/">
 
@@ -38,8 +38,6 @@
 <script>/* BUILD_MAINTENANCE */</script>
 
 
-  <!-- Loading Overlay -->
-
   <aside class="portal-sidebar" id="portal-sidebar">
     <a class="brand" href="/" data-route="/" aria-label="Koo Mean Portal">
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -55,17 +53,24 @@
       <a class="nav-link" id="admin-nav" href="/admin/" data-route="/admin/" hidden><span data-ui-icon="shapes"></span><span data-i18n="admin">จัดการระบบ</span></a>
     </nav>
     <div class="sidebar-bottom">
-      <div class="workspace-note"><span class="workspace-note-icon"><span data-ui-icon="grid-3x3"></span></span><p><strong>Koo Mean Portal</strong><span data-i18n="workspaceNote">พื้นที่เดียว สำหรับทุกวันที่ใช้งาน</span></p></div>
+      <a class="nav-link" href="mailto:meanchannel52@koomean.com?subject=Koo%20Mean%20Portal%20Report"><span data-ui-icon="mail"></span><span data-i18n="contact">ติดต่อเรา</span></a>
       <a class="nav-link" href="/help/" data-route="/help/"><span data-ui-icon="info"></span><span data-i18n="help">ช่วยเหลือ</span></a>
       <a class="sidebar-domain" href="/" data-route="/">koomean.com</a>
     </div>
   </aside>
   <header class="topbar">
     <div class="topbar-main">
-      <button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-controls="portal-sidebar" aria-expanded="false" aria-label="เปิดเมนู" data-i18n-aria-label="toggleMenu"><span data-ui-icon="list"></span></button>
-      <div class="workspace-heading"><span class="workspace-symbol" aria-hidden="true"><span data-ui-icon="grid-3x3"></span></span><span data-i18n="yourWorkspace">พื้นที่ของคุณ</span><span class="header-divider">/</span><span class="workspace-product">Portal</span></div>
+      <button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-controls="portal-sidebar" aria-expanded="false" aria-label="เปิดเมนู" data-i18n-aria-label="toggleMenu"><span data-ui-icon="menu"></span></button>
+      <div class="workspace-heading">
+        <a class="mobile-brand" href="/" data-route="/" aria-label="Koo Mean Portal">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-title">Koo Mean</span>
+        </a>
+        <div class="workspace-date"><span data-ui-icon="calendar"></span><span id="portal-date"></span></div>
+      </div>
       <div class="header-actions">
-        <button class="command-trigger" id="command-btn" aria-controls="command-modal" aria-haspopup="dialog" aria-expanded="false" aria-label="ค้นหาอย่างรวดเร็ว" type="button" data-i18n-aria-label="openCommands"><span data-ui-icon="search"></span><span data-i18n="quickSearch">ค้นหาอย่างรวดเร็ว</span><kbd>⌘ K</kbd></button>
+        <button class="command-trigger" id="command-btn" aria-controls="command-modal" aria-haspopup="dialog" aria-expanded="false" aria-label="ค้นหาอย่างรวดเร็ว" type="button" aria-keyshortcuts="Control+K Meta+K" data-i18n-aria-label="openCommands"><span data-ui-icon="search"></span><span data-i18n="quickSearch">ค้นหาอย่างรวดเร็ว</span><kbd id="command-shortcut">Ctrl K</kbd></button>
+        <button class="icon-button" id="theme-toggle" type="button" title="เปลี่ยนเป็นธีมสว่าง" aria-label="เปลี่ยนเป็นธีมสว่าง"><span data-ui-icon="sun"></span></button>
         <button class="icon-button" id="settings-btn" type="button" title="การตั้งค่า" aria-label="การตั้งค่า" data-i18n-aria-label="settings" data-i18n-title="settings"><span data-ui-icon="settings-2"></span></button>
         <button class="user-chip" id="user-chip" type="button"><img id="user-avatar" alt=""><span id="user-name"></span></button>
         <button class="btn btn-primary" id="auth-btn" aria-label="เข้าสู่ระบบ" type="button" data-i18n-aria-label="login"><span id="auth-icon"><span data-ui-icon="log-in"></span></span><span class="auth-label" id="auth-label" data-i18n="login">เข้าสู่ระบบ</span></button>
@@ -76,31 +81,40 @@
   <main class="container main" id="main-content" tabindex="-1">
     <header class="page-header" id="page-header" hidden><h1 id="page-heading" tabindex="-1"></h1><p id="page-description"></p></header>
     <section id="home">
-      <div class="home-intro"><div><p class="intro-date" id="portal-date"></p><h2 data-i18n="welcomeHome">ยินดีต้อนรับสู่พื้นที่ของคุณ</h2></div><a class="text-link" href="/help/" data-route="/help/"><span data-i18n="getToKnow">รู้จัก Portal</span><span data-ui-icon="info"></span></a></div>
       <div class="modern-hero">
         <div class="hero-content-layer">
-          <span class="hero-brand">Koo Mean Portal</span>
-          <h1 class="hero-title-modern" id="hero-title" tabindex="-1">ทุกแอปของคุณ<br>ในพื้นที่เดียว</h1>
-          <p class="hero-subtitle-modern" id="hero-copy">รวมแอป ลิงก์ และเครื่องมือที่คุณใช้ไว้ใกล้มือ เพื่อเริ่มสิ่งที่ต้องการได้ทันที</p>
-          <div class="hero-actions"><a class="hero-browse" href="/apps/" data-route="/apps/"><span data-i18n="browseApps">สำรวจแอปทั้งหมด</span><span data-ui-icon="arrow-right"></span></a><a class="hero-btn-contact" id="hero-contact" href="mailto:meanchannel52@koomean.com?subject=Koo%20Mean%20Portal%20Report">ติดต่อเรา</a></div>
+          <h1 class="hero-title-modern" id="hero-title" tabindex="-1">Koo Mean Portal</h1>
+          <p class="hero-subtitle-modern" data-i18n="heroCopy">รวมแอป ลิงก์ และบริการของคุณไว้ในที่เดียว</p>
+          <div class="hero-actions">
+            <a class="hero-browse" href="/apps/" data-route="/apps/"><span data-ui-icon="layout-grid"></span><span data-i18n="seeAllApps">ดูแอปทั้งหมด</span></a>
+            <a class="hero-favorites" href="/favorites/" data-route="/favorites/"><span data-ui-icon="star"></span><span data-i18n="favorites">รายการโปรด</span></a>
+          </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <div class="portal-window window-back"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-rule"></span><span class="window-lines"><i></i><i></i><i></i></span></div>
-          <div class="portal-window window-front"><span class="window-dots"><i></i><i></i><i></i></span><div class="hero-video-layer"><img class="hero-poster" src="/assets/hero-poster.webp" alt="" width="1120" height="630" fetchpriority="high"><video id="hero-video" loop muted playsinline preload="none" hidden data-src="/assets/hero-loop.mp4"></video></div><div class="hero-four"><i></i><i></i><i></i><i></i></div><span class="window-caption">Your everyday, connected.</span></div>
-          <span class="orbit-tile orbit-star"><span data-ui-icon="star"></span></span><span class="orbit-tile orbit-grid"><span data-ui-icon="layout-grid"></span></span>
+          <div class="hero-video-layer">
+            <img class="hero-poster" src="/assets/hero-poster.webp" alt="" width="1120" height="630" fetchpriority="high">
+            <video id="hero-video" loop muted playsinline preload="none" hidden data-src="/assets/hero-loop.mp4"></video>
+          </div>
+          <img class="hero-orbit" src="/assets/portal-orbit.svg" width="760" height="320" alt="">
+          <img class="hero-explorer" src="/assets/portal-explorer.svg" width="300" height="300" alt="" fetchpriority="high">
         </div>
       </div>
-      <div class="section-heading social-heading"><h2 data-i18n="stayConnected">เชื่อมต่อกับ Koo Mean</h2><span data-i18n="socialDescription">เรื่องราวและสิ่งที่กำลังทำ</span></div>
-      <!-- 3. Seamless Marquee Logo Scroller -->
-      <div class="marquee-section" id="marquee-section" data-loading aria-busy="true">
+      <nav class="marquee-section" id="marquee-section" aria-label="ติดตาม Koo Mean" data-i18n-aria-label="stayConnected" data-loading aria-busy="true">
         <div class="data-loading" id="social-loading" role="status"><span class="loading-spinner" aria-hidden="true"></span><span data-i18n="loadingLinks">กำลังโหลดลิงก์...</span></div>
         <div class="marquee-wrapper"><div class="marquee-track" id="marquee-track"></div></div>
-
-      </div>
+      </nav>
     </section>
 
     <section id="app-catalog" tabindex="-1" aria-label="รายการแอปพลิเคชัน" data-i18n-aria-label="appCollection">
-      <div class="section-heading catalog-heading"><div><h2 data-i18n="yourApplications">แอปพร้อมใช้งาน</h2><p data-i18n="catalogDescription">เลือกจุดหมาย แล้วเริ่มใช้งานได้เลย</p></div><a class="text-link catalog-see-all" href="/apps/" data-route="/apps/"><span data-i18n="seeAllApps">ดูแอปทั้งหมด</span><span data-ui-icon="arrow-right"></span></a></div>
+      <div class="catalog-summary">
+        <div class="stats" aria-live="polite" aria-atomic="true">
+          <h2 class="catalog-heading" data-i18n="applications">แอปพลิเคชัน</h2>
+          <span class="catalog-total"><strong id="app-count">—</strong><span id="available-label">แอปที่พร้อมใช้งาน</span></span>
+        </div>
+        <button id="favorites-filter" class="favorites-filter" type="button" aria-pressed="false" aria-controls="applications">
+          <span data-ui-icon="star"></span><span id="favorites-label" data-i18n="favorites">รายการโปรด</span><span id="favorites-count" class="favorites-count">—</span>
+        </button>
+      </div>
       <div class="toolbar">
         <div class="search">
           <span class="search-symbol" aria-hidden="true"><span data-ui-icon="search"></span></span>
@@ -108,7 +122,7 @@
           <span class="search-kbd">/</span>
         <button class="search-clear" type="button" data-clear-search="app-search" aria-label="ล้างคำค้นหา" aria-controls="app-search" hidden data-i18n-aria-label="clearSearch"><span data-ui-icon="x"></span></button></div>
 
-        <select class="filter" id="group-filter" aria-label="กรองตามกลุ่ม" data-i18n-aria-label="filterGroups">
+        <select class="filter" id="group-filter" hidden aria-label="กรองตามกลุ่ม" data-i18n-aria-label="filterGroups">
           <option value="all">ทุกกลุ่ม</option>
         </select>
 
@@ -121,23 +135,16 @@
         <button class="refresh-btn" id="refresh-btn" type="button" title="รีเฟรช" data-i18n-title="refresh"><span data-ui-icon="rotate-cw"></span></button>
       </div>
 
-      <div class="catalog-summary">
-      <div class="stats" aria-live="polite" aria-atomic="true">
-        <span><strong id="app-count">—</strong><span id="available-label">แอปที่พร้อมใช้งาน</span></span>
+      <noscript><p class="state-box">เปิด JavaScript เพื่อค้นหาแอปและเข้าสู่ระบบ หรือไปที่ <a href="https://blog.koomean.com/">Koo Mean Blog</a> และ <a href="https://link.koomean.com/">Koo Mean Site</a></p></noscript>
+      <div class="data-loading" id="catalog-loading" role="status"><span class="loading-spinner" aria-hidden="true"></span><span data-i18n="loadingApplications">กำลังโหลดแอป...</span></div>
+      <div id="applications" aria-busy="true"></div>
+      <div class="catalog-connection" role="status">
         <span class="status connecting" id="connection-status">
           <i class="status-dot"></i>
           <span id="status-text">กำลังเชื่อมต่อ</span>
         </span>
         <span id="updated-at"></span>
       </div>
-      <button id="favorites-filter" class="favorites-filter" type="button" aria-pressed="false" aria-controls="applications">
-        <span data-ui-icon="star"></span><span id="favorites-label" data-i18n="favorites">รายการโปรด</span><span id="favorites-count" class="favorites-count">—</span>
-      </button>
-      </div>
-
-      <noscript><p class="state-box">เปิด JavaScript เพื่อค้นหาแอปและเข้าสู่ระบบ หรือไปที่ <a href="https://blog.koomean.com/">Koo Mean Blog</a> และ <a href="https://link.koomean.com/">Koo Mean Site</a></p></noscript>
-      <div class="data-loading" id="catalog-loading" role="status"><span class="loading-spinner" aria-hidden="true"></span><span data-i18n="loadingApplications">กำลังโหลดแอป...</span></div>
-      <div id="applications" aria-busy="true"></div>
     </section>
 
     <div id="route-outlet"></div>
@@ -864,10 +871,19 @@
         $("preferences-status").textContent = prefCopy(preferencesStatus);
       }
 
+      function updateThemeToggle() {
+        const button = $("theme-toggle");
+        const dark = window.KooTheme.theme === "dark";
+        button.title = dark ? t("switchLight") : t("switchDark");
+        button.setAttribute("aria-label", button.title);
+        button.innerHTML = uiIcon(dark ? "sun" : "moon");
+      }
+
       function applyTheme() {
         window.KooTheme.set(state.theme, false);
+        updateThemeToggle();
         const applied = window.KooTheme.theme;
-        $("theme-color-meta").content = applied === "dark" ? "#14181d" : "#f1f2f4";
+        $("theme-color-meta").content = applied === "dark" ? "#131f34" : "#ffffff";
 
         document.querySelectorAll("[data-theme-value]").forEach(button => {
           button.classList.toggle("active", button.dataset.themeValue === state.theme);
@@ -891,6 +907,7 @@
 
       function applyLanguage() {
         document.documentElement.lang = state.lang;
+        updateThemeToggle();
         document.querySelectorAll("[data-i18n]").forEach(node => {
           // Preserve the loading indicator of an in-flight form submission.
           node.textContent = node.matches("button:disabled") && localizeMessage(node.textContent) === t("loading") ? t("loading") : t(node.dataset.i18n);
@@ -907,10 +924,6 @@
         const english = state.lang === "en";
         $("brand-subtitle").textContent = "Portal";
         $("portal-date").textContent = new Intl.DateTimeFormat(english ? "en-GB" : "th-TH", {weekday:"long", day:"numeric", month:"long"}).format(new Date());
-        $("hero-copy").textContent = english
-          ? "Keep your apps, links and everyday tools close. Pick a destination and get straight to it."
-          : "รวมแอป ลิงก์ และเครื่องมือที่คุณใช้ไว้ใกล้มือ เพื่อเริ่มสิ่งที่ต้องการได้ทันที";
-        $("hero-contact").textContent = english ? "Contact us" : "ติดต่อเรา";
         $("auth-btn").setAttribute("aria-label", state.user ? t("account") : t("login"));
         setStatus(connectionMode, connectionKey);
         if (updatedAt) $("updated-at").textContent = new Date(updatedAt).toLocaleTimeString(state.lang === "th" ? "th-TH" : "en-US", {hour:"2-digit", minute:"2-digit"});
@@ -981,8 +994,8 @@
         const heroTitle = $("hero-title");
         if (heroTitle) {
           heroTitle.innerHTML = firstName
-            ? `${escapeHtml(t("welcome"))} ${escapeHtml(firstName)}<br />${escapeHtml(t("welcomePortal"))}`
-            : `${escapeHtml(t("heroLineOne"))}<br>${escapeHtml(t("heroLineTwo"))}`;
+            ? `${escapeHtml(t("welcome"))} ${escapeHtml(firstName)}`
+            : "Koo Mean Portal";
         }
       }
 
@@ -1292,6 +1305,7 @@
                 type="button"
                 data-pin-url="${escapeHtml(url)}"
                 aria-label="${escapeHtml(t("favorites"))}"
+                aria-description="${escapeHtml(app.name || t("untitled"))}"
                 aria-pressed="${pinned}"
                 title="${escapeHtml(t("favorites"))}"
               >${uiIcon("star")}</button>
@@ -1301,6 +1315,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="${escapeHtml(t("openNewTab"))}"
+                aria-description="${escapeHtml(app.name || t("untitled"))}"
                 title="${escapeHtml(t("openNewTabTitle"))}"
               >${uiIcon("external-link")}</a>
             </div>
@@ -1357,6 +1372,7 @@
           ${groups.map(group => `<option value="${escapeHtml(group)}">${escapeHtml(groupName(group))}</option>`).join("")}
         `;
 
+        filter.hidden = groups.length < 2;
         filter.value = groups.includes(previousGroup) ? previousGroup : "all";
         const selectedGroup = filter.value;
 
@@ -1404,7 +1420,6 @@
         if (pinned.length) {
           sections.push({
             name: t("favorites"),
-            color: "var(--accent)",
             apps: pinned
           });
         }
@@ -1420,15 +1435,15 @@
         grouped.forEach((apps, group) => {
           sections.push({
             name: groupName(group),
-            color: groupColor(group),
             apps
           });
         });
 
+        const onlyPublic = groups.length === 1 && groups[0] === "public" && !pinned.length;
+        const hideGroupHeading = sections.length === 1 && (favoritesOnly || onlyPublic);
         root.innerHTML = sections.map(section => `
           <section class="group">
-            <header class="group-head">
-              <i class="group-dot" style="--group-color:${escapeHtml(section.color)}"></i>
+            <header class="group-head"${hideGroupHeading ? " hidden" : ""}>
               <h2>${escapeHtml(section.name)}</h2>
               <span class="group-count">${section.apps.length}</span>
             </header>
@@ -2361,12 +2376,16 @@
         });
       });
 
+      function selectTheme(theme) {
+        state.theme = theme;
+        savePreferences();
+        applyTheme();
+      }
+      $("theme-toggle").addEventListener("click", () => {
+        selectTheme(window.KooTheme.theme === "dark" ? "light" : "dark");
+      });
       document.querySelectorAll("[data-theme-value]").forEach(button => {
-        button.addEventListener("click", () => {
-          state.theme = button.dataset.themeValue;
-          savePreferences();
-          applyTheme();
-        });
+        button.addEventListener("click", () => selectTheme(button.dataset.themeValue));
       });
 
       document.querySelectorAll("[data-language-value]").forEach(button => {
@@ -2435,7 +2454,11 @@
           else {
             const loop = (duplicate) => publicLinks.map(link => {
               const title = String(link.title || "Link");
-              return `<a href="${escapeHtml(safeUrl(link.url))}" target="_blank" rel="noopener noreferrer" class="marquee-card" title="${escapeHtml(title)}" ${duplicate ? 'aria-hidden="true" tabindex="-1"' : ''}><div class="marquee-content"><div class="marquee-icon">${getIconHtml(link.icon, title)}</div><span class="marquee-text">${escapeHtml(title)}</span></div></a>`;
+              const parts = /^(.+?)\s+\(([^()]+)\)$/.exec(title);
+              const label = parts
+                ? `${escapeHtml(parts[1])}<span class="marquee-account">${escapeHtml(parts[2])}</span>`
+                : escapeHtml(title);
+              return `<a href="${escapeHtml(safeUrl(link.url))}" target="_blank" rel="noopener noreferrer" class="marquee-card" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" ${duplicate ? 'aria-hidden="true" tabindex="-1"' : ''}><div class="marquee-content"><div class="marquee-icon">${getIconHtml(link.icon, title)}</div><span class="marquee-text">${label}</span></div></a>`;
             }).join("");
             track.innerHTML = `<div class="marquee-loop">${loop(false)}</div><div class="marquee-loop" aria-hidden="true">${loop(true)}</div>`;
           }
@@ -2526,18 +2549,31 @@
       window.addEventListener("offline", () => { cancelRetry(false); setStatus("offline", "offline"); });
 
       /* BUILD_ROUTER */
-      $("menu-toggle").addEventListener("click", () => {
-        const open = $("menu-toggle").getAttribute("aria-expanded") !== "true";
-        $("menu-toggle").setAttribute("aria-expanded", String(open));
+      if (/Mac|iPad|iPhone/.test(navigator.platform)) $("command-shortcut").textContent = "⌘ K";
+      const menuToggle = $("menu-toggle");
+      const sidebar = $("portal-sidebar");
+      function setMenuOpen(open) {
+        menuToggle.setAttribute("aria-expanded", String(open));
         document.body.classList.toggle("menu-open", open);
-      });
-      window.addEventListener("portal-route-change", () => {
-        $("menu-toggle").setAttribute("aria-expanded", "false");
-        document.body.classList.remove("menu-open");
-      });
+        if (open) {
+          const link = sidebar.querySelector('.nav-link[aria-current="page"]:not([hidden])') || sidebar.querySelector(".side-nav .nav-link");
+          link.focus();
+        }
+      }
+      function dismissOutsideMenu(event) {
+        if (document.body.classList.contains("menu-open") && !menuToggle.contains(event.target) && !sidebar.contains(event.target)) {
+          setMenuOpen(false);
+        }
+      }
+      menuToggle.addEventListener("click", () => setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true"));
+      document.addEventListener("pointerdown", dismissOutsideMenu);
+      document.addEventListener("focusin", dismissOutsideMenu);
+      window.addEventListener("portal-route-change", () => setMenuOpen(false));
+      matchMedia("(max-width: 760px)").addEventListener("change", () => setMenuOpen(false));
       document.addEventListener("keydown", event => {
         if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
-          document.body.classList.remove("menu-open"); $("menu-toggle").setAttribute("aria-expanded", "false"); $("menu-toggle").focus();
+          setMenuOpen(false);
+          menuToggle.focus();
         }
       });
       initPortalRouter();

@@ -87,6 +87,32 @@ async function setPlayback(page, selector, enabled){
 }
 
 try{
+ const mobileNav=await setup({mobile:true,viewport:{width:390,height:844},path:'/settings/'});
+ const navPage=mobileNav.page, menuButton=navPage.locator('#menu-toggle'), themeButton=navPage.locator('#theme-toggle');
+ await menuButton.press('Enter');
+ ok('Opening mobile navigation focuses the current page',await navPage.evaluate(()=>document.activeElement.matches('.side-nav [data-route="/settings/"]')));
+ await navPage.keyboard.press('Escape');
+ ok('Escape collapses navigation and restores keyboard focus',await menuButton.getAttribute('aria-expanded')==='false'&&await menuButton.evaluate(b=>b===document.activeElement));
+ await menuButton.tap();
+ await themeButton.tap();
+ ok('A tap outside the menu closes it and activates the tapped action',await menuButton.getAttribute('aria-expanded')==='false'&&await navPage.locator('#portal-sidebar').isHidden());
+ ok('Quick theme change uses the applied system color and updates Settings',await navPage.locator('[data-theme-value="light"]').getAttribute('aria-pressed')==='true'&&await themeButton.getAttribute('aria-label')==='เปลี่ยนเป็นธีมมืด'&&await themeButton.locator('use').getAttribute('href')==='#ui-moon');
+ await navPage.locator('[data-language-value="en"]').click();
+ ok('Quick theme action follows language changes',await themeButton.getAttribute('title')==='Switch to dark theme');
+ await themeButton.tap();
+ await navPage.reload();
+ await navPage.waitForFunction(()=>document.documentElement.dataset.themePreference==='dark');
+ ok('Quick theme setting persists and names the opposite action',await themeButton.getAttribute('aria-label')==='Switch to light theme'&&await themeButton.locator('use').getAttribute('href')==='#ui-sun');
+ await navPage.locator('[data-theme-value="auto"]').click();
+ await navPage.emulateMedia({colorScheme:'light'});
+ await navPage.waitForFunction(()=>document.documentElement.dataset.theme==='light');
+ ok('System mode tracks changes after a manual toggle',await navPage.locator('[data-theme-value="auto"]').getAttribute('aria-pressed')==='true'&&await themeButton.getAttribute('aria-label')==='Switch to dark theme');
+ await go(navPage,'/');
+ await navPage.evaluate(()=>document.fonts.ready);
+ ok('Phone home screen exposes the first app and search without scrolling',await navPage.evaluate(()=>document.querySelector('.app-card').getBoundingClientRect().bottom<=innerHeight && document.querySelector('#app-search').getBoundingClientRect().top>0));
+ ok('One public group needs no selector or repeated heading',await navPage.locator('#group-filter').isHidden()&&await navPage.locator('.group-head').first().isHidden());
+ await mobileNav.context.close();
+
  const logos=await setup({logoRegistry:{icons:Array.from({length:130},(_,i)=>({
   title:`Fixture logo ${i}`,slug:`fixture-logo-${i}`,categories:['Design']
  }))}});
@@ -177,6 +203,9 @@ try{
  ok('Legacy token is removed without restoring unverified identity',await page.evaluate(()=>localStorage.getItem('koomean_portal_session_v2')===null)&&await page.locator('#admin-nav').isHidden());
  ok('Public link rail reserves layout space before the API responds',Math.abs((await page.locator('.toolbar').boundingBox()).y-env.initialToolbarY)<1);
  ok('Anonymous startup requests only bootstrap and maintenance',calls.filter(c=>!['bootstrap','maintenanceStatus'].includes(c.action)).length===0);
+ await page.evaluate(()=>Promise.all([...document.querySelectorAll('.hero-art img')].map(image=>image.decode())));
+ ok('Home illustration loads and the first full app row is in view',await page.evaluate(()=>document.querySelector('.app-card').getBoundingClientRect().bottom<=innerHeight&&document.querySelector('.hero-explorer').naturalWidth>0));
+ ok('A short link rail fills the workspace before looping',await page.evaluate(()=>document.querySelector('.marquee-loop').offsetWidth>=document.querySelector('.marquee-wrapper').clientWidth));
  ok('First render contains no blocking loader and has a high-priority poster',await page.locator('#page-loader').count()===0&&await page.locator('.hero-poster').getAttribute('fetchpriority')==='high');
  await page.waitForFunction(()=>!document.getElementById('hero-video').paused&&document.getElementById('hero-video').currentTime>0);
  ok('Muted local background autoplays without on-page playback buttons',await page.locator('#hero-video').evaluate(e=>e.muted&&e.src.endsWith('/assets/hero-loop.mp4')));
@@ -198,6 +227,7 @@ try{
  await page.locator('#command-btn').click();await page.waitForFunction(()=>document.getElementById('command-modal').contains(document.activeElement));ok('A real dialog isolates the workspace and sidebar',await page.locator('#main-content').evaluate(e=>e.inert)&&await page.locator('#portal-sidebar').evaluate(e=>e.inert)&&await page.locator('#command-modal').evaluate(e=>e.contains(document.activeElement)));await page.keyboard.press('Shift+Tab');ok('Keyboard wraps inside the active dialog',await page.locator('#command-modal').evaluate(e=>e.contains(document.activeElement)));await close(page);ok('Dialog close restores its trigger focus',await page.evaluate(()=>document.activeElement.id==='command-btn'));
  await page.keyboard.press('Control+k');await page.locator('#command-search').fill('VeryLong');ok('Command palette long text stays inside its row',(await within(page,'.command-item>span:first-child')).length===0);await close(page);
  await env.login();ok('Only server verified admin response enables admin UI',await page.locator('#admin-nav').isVisible());
+ ok('Multi-group accounts retain the group selector',await page.locator('#group-filter').isVisible());
  const navigationCalls=calls.length;await go(page,'/settings/');await go(page,'/account/');
  ok('Internal page navigation keeps the verified account without another bootstrap',await page.locator('#account-email').textContent()===user.email&&calls.length===navigationCalls);
  await page.goBack();ok('Browser back restores the previous page and active navigation',new URL(page.url()).pathname==='/settings/'&&await page.locator('#settings-modal').isVisible()&&await page.locator('.side-nav [data-route="/settings/"]').getAttribute('aria-current')==='page');await go(page,'/');
