@@ -89,6 +89,16 @@ async function setPlayback(page, selector, enabled){
 try{
  const mobileNav=await setup({mobile:true,viewport:{width:390,height:844},path:'/settings/'});
  const navPage=mobileNav.page, menuButton=navPage.locator('#menu-toggle'), themeButton=navPage.locator('#theme-toggle');
+ const statusLink=navPage.getByRole('link',{name:'Status Check',exact:true});
+ ok('Status Check opens the public status page independently',await statusLink.evaluate(a=>a.href==='https://status.koomean.com/'&&a.target==='_blank'&&a.relList.contains('noopener')&&a.relList.contains('noreferrer')));
+ for(const width of [320,390,768,1440]){
+  await navPage.setViewportSize({width,height:844});
+  ok('Status Check is reachable and the header fits at '+width,await statusLink.evaluate(a=>{
+   const rect=a.getBoundingClientRect();
+   return rect.width>=40&&rect.height>=40&&a.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2))&&document.querySelector('#auth-btn').getBoundingClientRect().right<=innerWidth;
+  }));
+ }
+ await navPage.setViewportSize({width:390,height:844});
  await menuButton.press('Enter');
  ok('Opening mobile navigation focuses the current page',await navPage.evaluate(()=>document.activeElement.matches('.side-nav [data-route="/settings/"]')));
  await navPage.keyboard.press('Escape');

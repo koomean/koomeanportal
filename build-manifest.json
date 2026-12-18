@@ -1,5 +1,5 @@
 {
-  "htmlBytes": 57053,
+  "htmlBytes": 57564,
   "routes": [
     "/",
     "/apps/",
@@ -11,11 +11,11 @@
   ],
   "notFound": "404.html",
   "css": {
-    "file": "portal-aa1197505832518d.css",
-    "bytes": 151497
+    "file": "portal-f6f904c6861fbbf9.css",
+    "bytes": 151652
   },
   "js": {
-    "file": "app-46e1c797f25b9932.js",
-    "bytes": 96250
+    "file": "app-8ccd91e59d268fac.js",
+    "bytes": 96261
   }
 }

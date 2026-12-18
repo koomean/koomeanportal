@@ -407,6 +407,13 @@ kbd {
   width: 19px;
   height: 19px;
 }
+.status-check {
+  gap: 7px;
+  padding-inline: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
 .mobile-menu {
   display: none;
 }
@@ -2180,6 +2187,9 @@ textarea.field {
   .topbar-main {
     padding-inline: 23px;
   }
+  .status-check > span:last-child {
+    display: none;
+  }
   .main {
     padding-inline: 23px;
   }
@@ -2764,23 +2774,23 @@ textarea.field {
     font-size: 12px;
   }
 }
-@media (max-width: 355px) {
-  .header-actions .auth-label, .favorites-count {
+@media (max-width: 400px) {
+  .header-actions .auth-label {
     display: none;
   }
   .header-actions .btn {
     padding: 8px;
+  }
+}
+@media (max-width: 355px) {
+  .favorites-count, .mobile-brand .brand-title {
+    display: none;
   }
   .stats {
     gap: 5px;
   }
   .catalog-heading {
     font-size: 18px;
-  }
-}
-@media (max-width: 308px) {
-  .mobile-brand .brand-mark {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
