@@ -209,6 +209,44 @@ try{
  oldAuthenticated.release();await oldAuthenticated.settled;
  ok('A superseded authenticated request cannot clear a newer anonymous loading state',await rlp.locator('#catalog-loading').isVisible()&&await rlp.locator('#applications').getAttribute('aria-busy')==='true'&&await rlp.locator('.app-card').count()===0&&await rlp.locator('#applications .state-box').count()===0&&await rlp.locator('#admin-nav').isHidden());newAnonymous.release();await rlp.waitForFunction(()=>document.getElementById('applications').getAttribute('aria-busy')==='false');
  ok('The current anonymous response completes loading without restoring private applications',await rlp.locator('#catalog-loading').isHidden()&&await rlp.locator('.app-card').count()===4&&!await rlp.locator('#applications').innerText().then(text=>text.includes('PrivateAdmin')));await refreshLoading.context.close();
+ const KEY='koomean_portal_public_catalog_v1';
+ const first=await setup();
+ ok('A signed-out visit saves only the public catalog',await first.page.evaluate(key=>{const saved=JSON.parse(localStorage.getItem(key));return saved.applications.length>0&&saved.applications.every(app=>app.group==='public')&&saved.links.length===3&&Object.keys(saved).sort().join()==='applications,links,savedAt'},KEY));
+ const publicCopy=await first.page.evaluate(key=>localStorage.getItem(key),KEY);
+ await first.login();ok('Signing in leaves the saved public catalog unchanged',await first.page.locator('#applications').innerText().then(text=>text.includes('PrivateAdmin'))&&await first.page.evaluate(key=>localStorage.getItem(key),KEY)===publicCopy);
+ const savedState=await first.context.storageState();await first.context.close();
+ const again=await setup({storageState:savedState,holdInitial:true}),ap=again.page;await ap.waitForSelector('.app-card');
+ ok('A repeat visit shows saved applications and links before the API responds',await ap.locator('.app-card').count()===4&&await ap.locator('.marquee-loop').count()===2&&await ap.locator('#catalog-loading').isHidden()&&await ap.locator('#social-loading').isHidden()&&await ap.locator('#applications').getAttribute('aria-busy')==='true'&&await ap.locator('#admin-nav').isHidden());
+ await ap.evaluate(()=>{window.__card=document.querySelector('.app-card');window.__rail=document.querySelector('.marquee-loop')});again.releaseInitial();await ap.waitForFunction(()=>document.getElementById('applications').getAttribute('aria-busy')==='false');
+ ok('An unchanged refresh keeps the saved cards and rail in place',await ap.evaluate(()=>window.__card===document.querySelector('.app-card')&&window.__rail===document.querySelector('.marquee-loop')));
+ await again.context.close();
+ const changedState=structuredClone(savedState);for(const entry of changedState.origins[0].localStorage)if(entry.name===KEY){const saved=JSON.parse(entry.value);saved.applications=[{...saved.applications[0],name:'Removed app',url:'https://example.invalid/removed'}];entry.value=JSON.stringify(saved);}
+ const changed=await setup({storageState:changedState});ok('The API response replaces an outdated saved catalog',await changed.page.locator('.app-card').count()===4&&!await changed.page.locator('#applications').innerText().then(text=>text.includes('Removed app')));await changed.context.close();
+ const offlineCopy=await setup({storageState:savedState,bootstrapFailure:true});ok('A failed refresh keeps the saved applications usable',await offlineCopy.page.locator('.app-card').count()===4&&await offlineCopy.page.locator('#connection-status').evaluate(e=>e.classList.contains('offline')));await offlineCopy.context.close();
+ for(const [label,value] of [['expired',JSON.stringify({...JSON.parse(publicCopy),savedAt:Date.now()-8*86400000})],['corrupt','{broken'],['wrongly typed','{"savedAt":'+Date.now()+',"applications":{"a":1},"links":"x"}']]){
+  const stale=structuredClone(savedState);for(const entry of stale.origins[0].localStorage)if(entry.name===KEY)entry.value=value;
+  const ignored=await setup({storageState:stale,holdInitial:true});ok('An '+label+' saved catalog is ignored',await ignored.page.locator('.app-card').count()===0&&await ignored.page.locator('#catalog-loading').isVisible()&&ignored.errors.length===0);ignored.releaseInitial();await ignored.context.close();
+ }
+ async function beforeAppScript(route,storage={}){
+  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),page=await context.newPage();
+  await page.addInitScript(values=>{for(const [key,value] of Object.entries(values))localStorage.setItem(key,value)},storage);
+  await page.route(url=>url.hostname!=='koomean.com',r=>r.abort());
+  await page.route('https://koomean.com/**',r=>{const url=new URL(r.request().url());if(url.pathname.startsWith('/assets/app-'))return r.abort();return r.fulfill({path:path.join(root,url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname)})});
+  await page.goto('https://koomean.com'+route,{waitUntil:'domcontentloaded'});
+  const visibility=()=>page.evaluate(()=>getComputedStyle(document.body).visibility),initial=await visibility();
+  return {context,page,initial,visibility,theme:await page.evaluate(()=>document.documentElement.dataset.theme)};
+ }
+ const firstVisit=await beforeAppScript('/');ok('A first visit to the home page is visible before the app script runs',firstVisit.initial==='visible'&&await firstVisit.page.locator('.toolbar').isVisible());await firstVisit.context.close();
+ const [otherPage,returning]=await Promise.all([beforeAppScript('/settings/'),beforeAppScript('/',{koomean_portal_prefs_v3:'{"theme":"light","lang":"en"}'})]);
+ ok('Another page or a returning visitor never sees default content first',otherPage.initial==='hidden'&&returning.initial==='hidden'&&returning.theme==='light');
+ await returning.page.waitForFunction(()=>getComputedStyle(document.body).visibility==='visible',null,{timeout:6000});
+ ok('The page is revealed even when the app script cannot load',await returning.visibility()==='visible');await otherPage.context.close();await returning.context.close();
+ const revealed=await setup({preferences:{lang:'en'},path:'/apps/'});ok('The app reveals the page once it has rendered',await revealed.page.evaluate(()=>!document.documentElement.classList.contains('first-paint-wait')&&getComputedStyle(document.body).visibility==='visible'&&document.documentElement.lang==='en'));await revealed.context.close();
+ const iconSheet=env=>env.page.locator('link[href^="/assets/icons-"]');
+ const plain=await setup({emptyBootstrap:true});ok('The complete icon set is not requested when no icon needs it',await iconSheet(plain).count()===0);await plain.context.close();
+ const icons=await setup();await icons.page.waitForFunction(()=>getComputedStyle(document.querySelector('.fa-star'),'::before').content==='"\uf005"');
+ ok('Another Font Awesome icon loads the complete set once, ahead of the Portal styles',await iconSheet(icons).count()===1&&await icons.page.evaluate(()=>document.querySelector('link[href^="/assets/icons-"]').nextElementSibling.matches('link[href^="/assets/portal-"]')));
+ ok('Public social icons keep their glyphs and brand font',await icons.page.locator('.marquee-loop:not([aria-hidden]) .fa-facebook').evaluate(e=>getComputedStyle(e,'::before').content==='"\uf09a"'&&getComputedStyle(e).fontFamily.includes('Font Awesome 6 Brands')));await icons.context.close();
  const env=await setup({storage:true});const {page,calls}=env;
  ok('Legacy token is removed without restoring unverified identity',await page.evaluate(()=>localStorage.getItem('koomean_portal_session_v2')===null)&&await page.locator('#admin-nav').isHidden());
  ok('Public link rail reserves layout space before the API responds',Math.abs((await page.locator('.toolbar').boundingBox()).y-env.initialToolbarY)<1);

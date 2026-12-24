@@ -33,6 +33,10 @@
   }
   let active = false, deadline = 0, offset = 0, timer = 0, ticker = 0, busy = false, nextPoll = 0, limitedUntil = 0;
   let lastState = null;
+  // An open tab nobody is using checks less often; the next interaction catches up.
+  const activePoll = 60000, idlePoll = 300000, idleAfter = 300000;
+  let lastActivity = Date.now(), lastCheck = 0;
+  const idle = () => !active && Date.now()-lastActivity >= idleAfter;
   const now = () => Date.now() + offset;
   function tick() {
     if (!active) return;
@@ -80,10 +84,19 @@
     } catch {if(active)node('foot').textContent=copy.offline;}
     finally {
       busy=false; node('button').disabled=false;
-      nextPoll=Math.max(limitedUntil,Date.now()+60000);
+      lastCheck=Date.now();
+      nextPoll=Math.max(limitedUntil,lastCheck+(idle()?idlePoll:activePoll));
       if(!document.hidden&&navigator.onLine)timer=setTimeout(poll,nextPoll-Date.now());
     }
   }
+  function noteActivity() {
+    const wasIdle = idle();
+    lastActivity = Date.now();
+    if (!wasIdle) return;
+    nextPoll = Math.max(limitedUntil,Math.min(nextPoll,lastCheck+activePoll));
+    poll();
+  }
+  for (const type of ['pointerdown','keydown','wheel','touchstart']) document.addEventListener(type,noteActivity,{passive:true,capture:true});
   node('button').addEventListener('click',()=>poll(true));
   document.addEventListener('click',event=>{
     if(active&&!overlay.contains(event.target)){event.preventDefault();event.stopImmediatePropagation();}
@@ -91,7 +104,7 @@
   document.addEventListener('focusin',event=>{if(active&&!overlay.contains(event.target))overlay.focus({preventScroll:true});});
   document.addEventListener('visibilitychange',()=>{
     clearTimeout(timer);clearInterval(ticker);
-    if(!document.hidden){if(active){tick();ticker=setInterval(tick,1000);}poll();}
+    if(!document.hidden){lastActivity=Date.now();if(active){tick();ticker=setInterval(tick,1000);}poll();}
   });
   window.addEventListener('offline',()=>clearTimeout(timer));
   window.addEventListener('online',()=>poll());

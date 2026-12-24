@@ -2906,6 +2906,18 @@ textarea.field {
   width: 18px;
   height: 18px;
 }
+/* Set by first-paint.js until the app script has rendered. Reveals the page anyway if that script never runs. */
+.first-paint-wait body {
+  visibility: hidden;
+  animation: first-paint-reveal 0s 3s forwards;
+}
+@keyframes first-paint-reveal {
+  to {visibility: visible;}
+}
+/* Until the first cards arrive, keep the lines below them off screen so they do not jump. */
+html:is([data-route="/"], [data-route="/apps/"]) #catalog-loading:not([hidden]) + #applications:empty {
+  min-height: 100vh;
+}
 #social-loading {
   position: absolute;
   inset: 0 0 auto;

@@ -68,3 +68,23 @@ test('maintenance offers a localized link to the status page', async()=>{
   x.events['koo-language-change']({detail:'en'});
   assert.equal(x.nodes.get('status').textContent,'View service status');
 });
+
+test('an unused open tab slows its checks and catches up on the next interaction', async()=>{
+  const x=await setup();
+  const next=()=>Math.max(...[...x.timeouts.values()].map(timer=>timer.ms));
+  const elapse=async time=>{x.setTime(time);const [id,timer]=[...x.timeouts].at(-1);x.timeouts.delete(id);timer.fn();await x.flush();};
+  assert.equal(next(),60000);
+  await elapse(1060000);assert.equal(next(),60000);
+  await elapse(1300000);assert.equal(next(),300000);
+  const calls=x.calls;
+  x.setTime(1420000);x.setState({active:true,reopenAt:1500000});
+  x.events.pointerdown();await x.flush();
+  assert.equal(x.calls,calls+1);assert.equal(x.overlay.hidden,false);
+  assert.equal(next(),60000);
+});
+
+test('interactions cannot check more than once a minute', async()=>{
+  const x=await setup();const calls=x.calls;
+  for(const type of ['pointerdown','keydown','wheel','touchstart']){x.events[type]();await x.flush();}
+  assert.equal(x.calls,calls);
+});
