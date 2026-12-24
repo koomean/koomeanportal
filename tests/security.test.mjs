@@ -38,3 +38,33 @@ test('Repository and custom domain guards',()=>{
  assert.match(source,/function restoreSession\(\) \{ clearSession\(\); \}/);
  assert.doesNotMatch(source,/localStorage\.setItem\(SESSION_KEY/);
 });
+test('Cloudflare Web Analytics is the only added script source',()=>{
+ const directives=Object.fromEntries(html.match(/Content-Security-Policy" content="([^"]+)"/)[1].split(';').map(part=>part.trim().split(/\s+/)).map(([name,...values])=>[name,values]));
+ assert.deepEqual(directives['script-src'],["'self'",'https://accounts.google.com/gsi/','https://static.cloudflareinsights.com/beacon.min.js','https://static.cloudflareinsights.com/beacon.min.js/']);
+ // The injected beacon reports to this site's own /cdn-cgi/rum.
+ assert.ok(directives['connect-src'].includes("'self'"));
+ assert.ok(!directives['connect-src'].some(value=>value.includes('cloudflareinsights')));
+});
+test('The main stylesheet keeps only the public social icons and matches the complete set',()=>{
+ const manifest=JSON.parse(fs.readFileSync('build-manifest.json','utf8'));
+ const glyphs=file=>{const map=new Map();for(const [,selectors,value] of fs.readFileSync(file,'utf8').matchAll(/([^{}]+)\{content:([^}]*)\}/g))for(const selector of selectors.split(','))if(/^\.fa-[a-z0-9-]+:+before$/.test(selector.trim()))map.set(selector.trim().replace('::',':'),value);return map;};
+ const core=glyphs('assets/'+manifest.css.file),all=glyphs('assets/'+manifest.icons.file);
+ assert.deepEqual([...core.keys()].sort(),['.fa-facebook:before','.fa-github:before','.fa-instagram:before','.fa-youtube:before']);
+ for(const [selector,value] of core)assert.equal(value,all.get(selector),selector);
+ assert.ok(all.size>1900);
+ assert.match(source,/CORE_ICON_CLASSES = new Set\(\["fab", "fa-brands", "fa-facebook", "fa-instagram", "fa-youtube", "fa-github"\]\)/);
+ assert.ok(fs.readFileSync('assets/'+manifest.js.file,'utf8').includes('/assets/'+manifest.icons.file));
+ assert.doesNotMatch(html,/icons-[0-9a-f]+\.css/);
+});
+test('Two presence heartbeats fit the 90 second status window',()=>{
+ const interval=Number(fs.readFileSync('src/presence.js','utf8').match(/const interval = ([\d_]+);/)[1].replaceAll('_',''));
+ assert.ok(interval*2<90000);
+});
+test('The first-paint script runs before the stylesheet on every page',()=>{
+ const manifest=JSON.parse(fs.readFileSync('build-manifest.json','utf8'));
+ for(const file of ['index.html','404.html',...manifest.routes.filter(route=>route!=='/').map(route=>route.slice(1)+'index.html')]){
+  const page=fs.readFileSync(file,'utf8'),boot=page.indexOf('<script src="/assets/'+manifest.boot.file+'"></script>');
+  assert.ok(boot!==-1&&boot<page.indexOf('rel="stylesheet"'),file);
+  assert.equal(page.includes('<html data-route="/" '),file==='index.html',file);
+ }
+});

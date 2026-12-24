@@ -1,5 +1,5 @@
 {
-  "htmlBytes": 57564,
+  "htmlBytes": 57627,
   "routes": [
     "/",
     "/apps/",
@@ -11,11 +11,19 @@
   ],
   "notFound": "404.html",
   "css": {
-    "file": "portal-f6f904c6861fbbf9.css",
-    "bytes": 151652
+    "file": "portal-ef8cdca3590d4368.css",
+    "bytes": 50557
+  },
+  "icons": {
+    "file": "icons-cb4afb87ce404cc8.css",
+    "bytes": 102157
   },
   "js": {
-    "file": "app-8ccd91e59d268fac.js",
-    "bytes": 96261
+    "file": "app-ac98a4b67e9f22be.js",
+    "bytes": 96764
+  },
+  "boot": {
+    "file": "boot-ec45016d65134306.js",
+    "bytes": 1528
   }
 }

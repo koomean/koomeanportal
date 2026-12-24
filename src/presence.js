@@ -9,7 +9,7 @@
 
   const endpoint = "https://koomean-status.meanchannel52.workers.dev/api/presence";
   const storageKey = "koomean.active-browser.v1";
-  const interval = 30_000;
+  const interval = 40_000;
   const idLifetime = 120_000;
   let activeBrowser;
   let lastSent = -Infinity;
